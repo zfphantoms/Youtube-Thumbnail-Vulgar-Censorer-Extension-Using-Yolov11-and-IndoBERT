@@ -1,0 +1,57 @@
+# ==============================================================================
+# .gitignore - Skripsi Project Adam (YOLOv11 & IndoBERT)
+# ==============================================================================
+
+# 1. Virtual Environments & Cache
+yolo_env/
+venv/
+env/
+__pycache__/
+*.pyc
+.gradio_tmp/
+.pytest_cache/
+
+# 2. Dataset & Data Mentah (Sangat besar, JANGAN di-push)
+# Abaikan semua folder dataset agar size Github tidak bengkak
+dataset_finetune/
+dataset_finetune_raw/
+dataset_mentah/
+dataset_text/
+dataset_yolo/
+data thumbnail youtube/
+
+# 3. Model Weights & Checkpoints (Sangat besar)
+# File model biner (.pt, .bin, .h5, dll) tidak cocok untuk Git biasa
+# Jika Anda tetap ingin mem-push models/, gunakan Git LFS (Large File Storage)
+models/
+runs/
+runs_cls/
+*.pt
+*.safetensors
+*.bin
+
+# 4. File Arsip & ZIP
+*.zip
+*.tar.gz
+*.rar
+
+# 5. File Hasil Prediksi / Media Sementara
+*.mp4
+*.avi
+# (Bisa aktifkan komentar di bawah jika ingin ignore gambar hasil evaluasi/training)
+# *.png
+# *.jpg
+
+# 6. Kredensial & Secrets (Keamanan)
+token huggingface/
+.env
+secret.key
+
+# 7. IDE & OS Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 8. Logs
+*.log

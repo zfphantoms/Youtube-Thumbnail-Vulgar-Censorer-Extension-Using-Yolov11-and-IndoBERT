@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Content Censorer",
+  "version": "1.0",
+  "description": "Automatically blur vulgar content on YouTube (images and titles)",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "http://localhost:5000/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "YouTube Content Censorer"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}

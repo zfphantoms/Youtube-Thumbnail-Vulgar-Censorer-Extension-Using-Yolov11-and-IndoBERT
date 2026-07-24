@@ -1,0 +1,279 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  width: 400px;
+  min-height: 500px;
+}
+
+.container {
+  padding: 16px;
+  color: #333;
+}
+
+.header {
+  background: white;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.header h1 {
+  font-size: 20px;
+  margin-bottom: 4px;
+  color: #667eea;
+}
+
+.header p {
+  font-size: 12px;
+  color: #999;
+}
+
+.status-section {
+  background: white;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  gap: 12px;
+  flex: 1;
+}
+
+.toggle-checkbox {
+  display: none;
+}
+
+.toggle-slider {
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  background-color: #ccc;
+  border-radius: 12px;
+  position: relative;
+  transition: background-color 0.3s;
+}
+
+.toggle-slider::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: white;
+  border-radius: 50%;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.3s;
+}
+
+.toggle-checkbox:checked + .toggle-slider {
+  background-color: #667eea;
+}
+
+.toggle-checkbox:checked + .toggle-slider::after {
+  transform: translateX(20px);
+}
+
+.toggle-text {
+  font-weight: 600;
+  color: #333;
+}
+
+.info-section {
+  background: white;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.info-section h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 4px;
+  transition: all 0.3s;
+}
+
+.status-indicator.online {
+  background: #d4f8e8;
+  color: #10b981;
+}
+
+.status-indicator.offline {
+  background: #fee2e2;
+  color: #ef4444;
+}
+
+.status-indicator.loading {
+  background: #fef3c7;
+  color: #f59e0b;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  animation: blink 1s infinite;
+}
+
+.status-indicator.offline .status-dot {
+  animation: none;
+}
+
+@keyframes blink {
+  0%, 50%, 100% {
+    opacity: 1;
+  }
+  25%, 75% {
+    opacity: 0.4;
+  }
+}
+
+.info-list {
+  list-style: none;
+  font-size: 12px;
+  color: #666;
+  line-height: 1.6;
+}
+
+.info-list li {
+  margin-bottom: 4px;
+}
+
+.footer-section {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 11px;
+  color: #999;
+}
+
+.footer-section code {
+  background: #f3f4f6;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: monospace;
+  color: #333;
+}
+
+.footer-section small {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.footer-section small:last-child {
+  margin-bottom: 0;
+}
+
+/* Censor Mode Selector */
+.mode-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mode-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #fafafa;
+}
+
+.mode-option:hover {
+  border-color: #667eea;
+  background: #f0f0ff;
+}
+
+.mode-option input[type="radio"] {
+  display: none;
+}
+
+.mode-radio {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #ccc;
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.mode-option input[type="radio"]:checked ~ .mode-radio {
+  border-color: #667eea;
+}
+
+.mode-option input[type="radio"]:checked ~ .mode-radio::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #667eea;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.mode-option input[type="radio"]:checked ~ .mode-info .mode-name {
+  color: #667eea;
+}
+
+.mode-option:has(input[type="radio"]:checked) {
+  border-color: #667eea;
+  background: #f0f0ff;
+}
+
+.mode-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mode-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  transition: color 0.2s ease;
+}
+
+.mode-desc {
+  font-size: 11px;
+  color: #999;
+}
+

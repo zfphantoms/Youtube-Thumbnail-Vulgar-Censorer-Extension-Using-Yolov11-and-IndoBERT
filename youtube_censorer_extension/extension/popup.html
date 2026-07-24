@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Content Censorer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🔞 YouTube Censorer</h1>
+      <p>Auto-blur vulgar content on YouTube</p>
+    </div>
+
+    <div class="status-section">
+      <div class="status-item">
+        <label for="toggleExtension" class="toggle-label">
+          <input type="checkbox" id="toggleExtension" class="toggle-checkbox">
+          <span class="toggle-slider"></span>
+          <span class="toggle-text">Extension Enabled</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="status-section">
+      <h3>Censor Mode</h3>
+      <div class="mode-options">
+        <label class="mode-option">
+          <input type="radio" name="censorMode" value="blur" id="modeBlur">
+          <span class="mode-radio"></span>
+          <div class="mode-info">
+            <span class="mode-name">🔍 Blur (Hover to Reveal)</span>
+            <span class="mode-desc">Konten di-blur, hover untuk melihat</span>
+          </div>
+        </label>
+        <label class="mode-option">
+          <input type="radio" name="censorMode" value="block" id="modeBlock" checked>
+          <span class="mode-radio"></span>
+          <div class="mode-info">
+            <span class="mode-name">🚫 Full Block</span>
+            <span class="mode-desc">Konten tersembunyi total, tidak bisa diklik</span>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <div class="info-section">
+      <h3>Status Backend</h3>
+      <div id="backendStatus" class="status-indicator loading">
+        <span class="status-dot"></span>
+        Checking...
+      </div>
+    </div>
+
+    <div class="info-section">
+      <h3>How it works</h3>
+      <ul class="info-list">
+        <li>✓ Detects vulgar thumbnails & blurs them</li>
+        <li>✓ Detects vulgar titles & blurs text</li>
+        <li>✓ Works with infinite scroll</li>
+        <li>✓ Local processing (privacy-friendly)</li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <small>Backend: <code id="apiUrl">http://localhost:5000</code></small>
+      <small>Version: 1.0</small>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

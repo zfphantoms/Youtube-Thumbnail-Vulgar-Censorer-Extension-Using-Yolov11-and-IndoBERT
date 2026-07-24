@@ -1,0 +1,7 @@
+Flask==2.3.3
+Flask-CORS==4.0.0
+torch==2.5.1
+transformers==5.8.1
+ultralytics==8.4.50
+Pillow==12.2.0
+numpy==2.4.4

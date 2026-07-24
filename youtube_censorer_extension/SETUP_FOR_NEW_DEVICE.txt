@@ -1,0 +1,364 @@
+# SETUP INSTRUCTIONS FOR NEW DEVICE
+# YouTube Content Censorer - Complete Installation Guide
+
+## Prerequisites (Install First)
+- Python 3.9 or higher
+- Chrome browser (or any Chromium-based browser)
+- ~15GB free disk space
+- Internet connection (for downloading models on first run)
+
+---
+
+## STEP 1: INSTALL PYTHON (if not already installed)
+
+### Windows:
+1. Download Python 3.11 from: https://www.python.org/downloads/
+2. Run installer
+3. CHECK: "Add Python to PATH"
+4. Click Install
+
+Verify:
+```
+python --version
+```
+Should show: Python 3.11.x
+
+---
+
+## STEP 2: CLONE/COPY PROJECT
+
+Copy folder: youtube_censorer_extension
+to your desired location (e.g., D:\SKRIPSI ORANG\Adam 22\)
+
+---
+
+## STEP 3: SETUP VIRTUAL ENVIRONMENT (Recommended)
+
+Navigate to project root:
+```
+cd youtube_censorer_extension
+```
+
+Create virtual environment:
+```
+python -m venv venv
+```
+
+Activate it:
+
+### Windows (PowerShell):
+```
+.\venv\Scripts\Activate.ps1
+```
+
+### Windows (CMD):
+```
+venv\Scripts\activate.bat
+```
+
+### Mac/Linux:
+```
+source venv/bin/activate
+```
+
+---
+
+## STEP 4: INSTALL PYTHON DEPENDENCIES
+
+### Option A: Install from requirements.txt (RECOMMENDED - All at once)
+```
+cd backend
+pip install -r requirements.txt
+```
+
+This will install:
+- Flask==2.3.3
+- Flask-CORS==4.0.0
+- torch==2.5.1
+- transformers==5.8.1
+- ultralytics==8.4.50
+- Pillow==12.2.0
+- numpy==2.4.4
+
+### Option B: Install manually (if Option A fails)
+```
+pip install Flask==2.3.3
+pip install Flask-CORS==4.0.0
+pip install torch==2.5.1
+pip install transformers==5.8.1
+pip install ultralytics==8.4.50
+pip install Pillow==12.2.0
+pip install numpy==2.4.4
+```
+
+---
+
+## STEP 5: VERIFY INSTALLATIONS
+
+Check each package:
+
+```
+python -c "import flask; print(f'Flask: {flask.__version__}')"
+python -c "import torch; print(f'PyTorch: {torch.__version__}')"
+python -c "import transformers; print(f'Transformers: {transformers.__version__}')"
+python -c "from ultralytics import YOLO; print('Ultralytics: OK')"
+python -c "from PIL import Image; print('Pillow: OK')"
+python -c "import numpy; print(f'NumPy: {numpy.__version__}')"
+```
+
+All should show version numbers or "OK"
+
+---
+
+## STEP 6: COPY MODEL FILES
+
+Make sure these folders exist in your project directory:
+
+```
+models/
+├── Model Gambar (YoloV11)/
+│   └── best.pt                    (File must exist!)
+└── Model Text (IndoBERT)/
+    ├── config.json                (File must exist!)
+    ├── model.safetensors          (File must exist!)
+    ├── tokenizer.json             (File must exist!)
+    └── ... (other model files)
+```
+
+If models don't exist:
+1. Download/copy them from original device
+2. Place in correct folder structure
+3. Verify file paths in backend/app.py match
+
+---
+
+## STEP 7: TEST BACKEND SERVER
+
+From backend folder:
+```
+cd backend
+python app.py
+```
+
+Expected output:
+```
+Loading YOLO model from: ...
+✓ YOLO model loaded
+Loading IndoBERT model from: ...
+✓ IndoBERT model loaded
+Starting YouTube Censorer Backend on http://localhost:5000
+```
+
+⚠️ KEEP THIS TERMINAL OPEN!
+
+---
+
+## STEP 8: LOAD EXTENSION IN CHROME
+
+1. Open Chrome
+2. Go to: chrome://extensions/
+3. Enable "Developer mode" (top-right toggle)
+4. Click "Load unpacked"
+5. Select: youtube_censorer_extension/extension/ folder
+6. Done! Icon 🔞 should appear in toolbar
+
+---
+
+## STEP 9: TEST ON YOUTUBE
+
+1. Open: https://www.youtube.com
+2. Scroll through videos
+3. Check if vulgar content is blurred
+4. Done! ✅
+
+---
+
+## TROUBLESHOOTING INSTALLATIONS
+
+### Problem: "No module named 'X'"
+Solution:
+```
+pip install <module_name>
+```
+
+Examples:
+```
+pip install pillow          # for PIL
+pip install flask           # for Flask
+pip install torch           # for PyTorch
+```
+
+### Problem: "pip: command not found"
+Solution: Python not in PATH
+```
+# Use Python module syntax:
+python -m pip install <module_name>
+```
+
+### Problem: "Could not find a version that satisfies the requirement"
+Solution: Try specific version or update pip
+```
+python -m pip install --upgrade pip
+pip install <module_name>==<version>
+```
+
+Example:
+```
+pip install pillow==12.2.0
+```
+
+### Problem: "Permission denied"
+Solution: Use --user flag or use venv
+```
+pip install --user <module_name>
+# OR (better):
+python -m venv venv
+# Activate venv
+pip install <module_name>
+```
+
+---
+
+## COMPLETE CHECKLIST
+
+Before using YouTube Content Censorer:
+
+[ ] Python 3.9+ installed
+[ ] Chrome browser installed
+[ ] Project folder copied
+[ ] Virtual environment created (optional but recommended)
+[ ] All dependencies installed (pip install -r backend/requirements.txt)
+[ ] Model files in correct folders
+[ ] Backend server starts without errors
+[ ] Extension loaded in Chrome (icon 🔞 visible)
+[ ] Extension popup shows "✓ Backend Online"
+[ ] YouTube page loads and scrolls normally
+[ ] Console shows processing logs (F12 → Console)
+[ ] Some content appears blurred
+
+---
+
+## MINIMAL INSTALLATION (Quick Start)
+
+If you just want to test quickly without venv:
+
+```
+cd youtube_censorer_extension\backend
+pip install -r requirements.txt
+python app.py
+```
+
+Then in Chrome:
+```
+chrome://extensions/ → Load unpacked → select extension/ folder
+```
+
+That's it! 🚀
+
+---
+
+## FOR DIFFERENT DEVICES/SETUPS
+
+### Mac/Linux:
+```
+python3 -m venv venv
+source venv/bin/activate
+pip install -r backend/requirements.txt
+python3 backend/app.py
+```
+
+### Windows CMD (not PowerShell):
+```
+python -m venv venv
+venv\Scripts\activate.bat
+pip install -r backend\requirements.txt
+python backend\app.py
+```
+
+### Windows PowerShell:
+```
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r backend/requirements.txt
+python backend/app.py
+```
+
+### With GPU (CUDA):
+Additional step to get CUDA-enabled PyTorch:
+```
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+```
+
+---
+
+## IMPORTANT NOTES
+
+1. **Keep backend terminal open** while using extension
+2. **Refresh YouTube** if nothing happens
+3. **Check console** (F12) for debug logs
+4. **Models are large** (~10GB total) - first download takes time
+5. **Inference takes 1-5 seconds** per video
+6. **GPU greatly speeds up** inference (optional)
+
+---
+
+## QUICK REFERENCE COMMANDS
+
+```
+# Create virtual environment
+python -m venv venv
+
+# Activate (Windows PowerShell)
+.\venv\Scripts\Activate.ps1
+
+# Activate (Windows CMD)
+venv\Scripts\activate.bat
+
+# Activate (Mac/Linux)
+source venv/bin/activate
+
+# Install all dependencies
+pip install -r backend/requirements.txt
+
+# Start backend server
+cd backend
+python app.py
+
+# Test single package
+python -c "import flask; print('OK')"
+
+# Uninstall package
+pip uninstall <package_name>
+
+# List installed packages
+pip list
+
+# Check Python version
+python --version
+```
+
+---
+
+## SUPPORT
+
+If installation fails:
+1. Check all prerequisites installed
+2. Run each verification command individually
+3. Check error messages carefully
+4. Try updating pip: `python -m pip install --upgrade pip`
+5. See README.md in project for more details
+
+---
+
+## NEXT STEPS AFTER INSTALLATION
+
+1. Read: 00_READ_ME_FIRST.md
+2. Read: START_HERE.md
+3. Read: QUICK_START.md
+4. Start using! 🚀
+
+---
+
+Date: 2026
+Version: 1.0
+Status: Ready for new device setup

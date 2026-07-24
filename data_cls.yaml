@@ -1,0 +1,15 @@
+# Dataset config for Ultralytics YOLO (classification)
+# Folder structure:
+# dataset_yolo/
+#   train/{vulgar,nonvulgar}/...
+#   val/{vulgar,nonvulgar}/...
+#   test/{vulgar,nonvulgar}/...
+
+path: dataset_yolo
+train: train
+val: val
+test: test
+
+names:
+  - vulgar
+  - nonvulgar
